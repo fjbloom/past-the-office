@@ -12,7 +12,12 @@ lookFor: "Read the inscription on the base, then look up at the statue of St Pau
 practical: "Outdoors in the churchyard, free, no ticket needed."
 practicalCheckedOn:
 access: ""
-photos: []
+photos:
+  - { file: "img_1885.jpg", alt: "An octagon of paving set into the ground, lettered \"Here stood Paul's Cross\"." }
+  - { file: "img_1886.jpg", alt: "The paved octagon in the churchyard garden, with benches and the column of St Paul's Cross rising behind the shrubs." }
+  - { file: "img_1887.jpg", alt: "The St Paul's Cross memorial: a tall stone column topped by a gilded statue of St Paul, on a carved base with steps, among autumn trees." }
+  - { file: "img_1888.jpg", alt: "A green bronze plaque with a cherub's head and torches, telling the history of old Paul's Cross and its removal by the Long Parliament." }
+  - { file: "img_1889.jpg", alt: "The column seen from below against a cloudy sky, with the cathedral's stonework at the edge of the picture." }
 sources: []
 factsChecked: false
 ---
