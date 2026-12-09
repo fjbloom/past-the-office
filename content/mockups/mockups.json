@@ -1,0 +1,42 @@
+{
+  "_note": "Specimen data for the design mock-ups only. Walk times are worked out from Gresham St by the Guildhall with the site's rule, using the current unchecked coordinates. Nothing here is checked; it only gives the mock-ups realistic shapes to show.",
+  "eleventyExcludeFromCollections": true,
+  "mock": {
+    "start": "Gresham St, by the Guildhall",
+    "breakMinutes": 45,
+    "eatMinutes": 15,
+    "fits": [
+      { "slug": "guildhall", "name": "Guildhall", "era": "", "walk": 1, "visit": 15, "photo": "guildhall/img_1837.jpg", "alt": "Guildhall's pale stone front across the open paving of Guildhall Yard, under a clear blue sky.", "lat": 51.5157, "lon": -0.0920 },
+      { "slug": "st-lawrence-jewry", "name": "St Lawrence Jewry", "era": "Rebuilt by Wren, 1670s", "walk": 1, "visit": 15, "photo": "st-lawrence-jewry/img_1808.jpg", "alt": "St Lawrence Jewry's pale stone east end and white spire on the corner of Gresham Street, with Guildhall's pinnacles on the right.", "lat": 51.5155, "lon": -0.0918 },
+      { "slug": "st-mary-le-bow", "name": "St Mary-le-Bow", "era": "", "walk": 3, "visit": 15, "photo": "st-mary-le-bow/img_1864.jpg", "alt": "The tall pale stone tower and steeple of St Mary-le-Bow, with its clock jutting out over a wet Cheapside pavement busy with people.", "lat": 51.5138, "lon": -0.0934 },
+      { "slug": "st-alphage-church", "name": "St Alphage church ruins", "era": "", "walk": 4, "visit": 10, "photo": "st-alphage-church/img_1826.jpg", "alt": "Steps lead down to the ruined flint-and-stone tower, its pointed archways open onto a paved floor, under autumn leaves.", "lat": 51.5179, "lon": -0.0918 },
+      { "slug": "st-vedast-alias-foster", "name": "St Vedast alias Foster", "era": "Rebuilt 1697", "walk": 4, "visit": 15, "photo": "st-vedast-alias-foster/img_2125.jpg", "alt": "The pale stone tower and steeple of St Vedast alias Foster rising above Foster Lane against a deep blue sky.", "lat": 51.5147, "lon": -0.0960 },
+      { "slug": "roman-wall-by-gresham", "name": "Roman wall, Noble Street Garden", "era": "", "walk": 5, "visit": 10, "photo": "roman-wall-by-gresham/img_1816.jpg", "alt": "Crumbling brick walls in a sunken, overgrown garden between modern office blocks, with a Barbican tower in the distance.", "lat": 51.5165, "lon": -0.0965 }
+    ],
+    "tooFar": [
+      { "name": "Jamaica Wine House", "needs": 36, "lat": 51.5130, "lon": -0.0864 },
+      { "name": "St Bartholomew the Great", "needs": 40, "lat": 51.5188, "lon": -0.0998 },
+      { "name": "Monument to the Great Fire", "needs": 54, "lat": 51.5102, "lon": -0.0860 }
+    ],
+    "startLat": 51.5156,
+    "startLon": -0.0925,
+    "place": {
+      "name": "Monument to the Great Fire",
+      "shortName": "Monument",
+      "era": "Built 1671–1677",
+      "walk": 12,
+      "visit": 30,
+      "quick": 5,
+      "lookFor": "The gilded flaming urn at the top, and the carved panel at the base showing Charles II and the rebuilding of the City.",
+      "practical": "The climb is ticketed. Check opening hours and the price. Allow about 30 minutes for the climb; a look from outside takes about 5.",
+      "access": "311 steps to the viewing gallery.",
+      "history": "Designed by Christopher Wren and Robert Hooke to mark the Great Fire of 1666. At 202 feet tall, it stands 202 feet from the baker's shop in Pudding Lane where the fire is said to have begun. A spiral stair of 311 steps leads to the viewing gallery.",
+      "photos": [
+        { "file": "monument/img_1971.jpg", "alt": "The Monument, a tall fluted stone column topped by a gilded flaming urn, seen down a street between office buildings under a blue sky." },
+        { "file": "monument/img_1975.jpg", "alt": "The square base of the Monument with a long Latin inscription, its small doorway behind white railings." },
+        { "file": "monument/img_1979.jpg", "alt": "A rusty cast-iron plate fixed to the base, marked \"E & S Poynder\", \"St M N F 1838\" and \"London\"." },
+        { "file": "monument/img_1974.jpg", "alt": "The red entrance of the Monument Micro Museum, decorated with \"1666, The Great Fire of London\" and a drawing of two carved figures from the Monument's base." }
+      ]
+    }
+  }
+}

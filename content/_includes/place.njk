@@ -4,102 +4,98 @@ layout: base.njk
 {#- The page for one place. The fields come from the top of the place file;
     "content" is the Markdown below it (the history and your note). -#}
 
-{#- One framed photo, used for the lead photo and the grid.
-    Clicking it opens the whole photo at full size. -#}
-{% macro plate(photo, extraClass) %}
-<figure class="photo-plate {{ extraClass }}">
-  <a href="/images/places/{{ page.fileSlug }}/{{ photo.file }}">
-    <img src="/images/places/{{ page.fileSlug }}/{{ photo.file }}" alt="{{ photo.alt }}">
+{#- One photo. Clicking it opens the whole photo at full size. -#}
+{% macro photo(p, extraClass) %}
+<figure class="photo {{ extraClass }}">
+  <a href="/images/places/{{ page.fileSlug }}/{{ p.file }}">
+    <img src="/images/places/{{ page.fileSlug }}/{{ p.file }}" alt="{{ p.alt }}">
   </a>
-  {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+  {% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}
 </figure>
 {% endmacro %}
 
-<header class="place-header">
-  <p class="label"><a href="/">Past the Office</a></p>
-</header>
-
 <main>
-  {% if status != "published" %}
-  <div class="draft-notice" role="note">
-    <p class="label">Draft · shown in the local preview only</p>
-    <ul>
-      {% if not factsChecked %}<li>History not yet checked against sources.</li>{% endif %}
-      {% if not coordinatesChecked %}<li>Map position not yet checked.</li>{% endif %}
-      {% if not practicalCheckedOn %}<li>Opening hours and prices not yet checked.</li>{% endif %}
-      {% if not photos.length %}<li>No photos yet.</li>{% endif %}
-      {% if photos | rejectattr("alt") | length %}<li>Some photos have no description yet.</li>{% endif %}
-      {% if not sources.length %}<li>No sources listed yet.</li>{% endif %}
-    </ul>
-  </div>
-  {% endif %}
-
-  <h1>{{ name }}</h1>
-  {% if era %}<p class="label">{{ era }}</p>{% endif %}
-
-  {#- The facts you need to decide whether to go, straight under the title. -#}
-  <section class="visit-facts" aria-label="Visiting">
-    <dl>
-      <div>
-        <dt class="label">Time needed</dt>
-        <dd class="visit-time">
-          About {{ visitMinutes }} minutes
-          {%- if quickMinutes %}, or {{ quickMinutes }} for a quick look{% endif %}.
-        </dd>
-      </div>
-      {% if practical %}
-      <div>
-        <dt class="label">Practical</dt>
-        <dd>{{ practical }}</dd>
+  <header class="place-head">
+    <div class="wrap">
+      {% if status != "published" %}
+      <div class="draft-notice" role="note">
+        <p class="k">Draft · shown in the local preview only</p>
+        <ul>
+          {% if not factsChecked %}<li>History not yet checked against sources.</li>{% endif %}
+          {% if not coordinatesChecked %}<li>Map position not yet checked.</li>{% endif %}
+          {% if not practicalCheckedOn %}<li>Opening hours and prices not yet checked.</li>{% endif %}
+          {% if not photos.length %}<li>No photos yet.</li>{% endif %}
+          {% if photos | rejectattr("alt") | length %}<li>Some photos have no description yet.</li>{% endif %}
+          {% if not sources.length %}<li>No sources listed yet.</li>{% endif %}
+        </ul>
       </div>
       {% endif %}
-      {% if access %}
-      <div>
-        <dt class="label">Access</dt>
-        <dd>{{ access }}</dd>
-      </div>
-      {% endif %}
-    </dl>
-    <p class="soft">
-      Hours and prices change, so check before you go.
-      {% if practicalCheckedOn %}Last checked {{ practicalCheckedOn | readableDate }}.{% endif %}
-    </p>
-  </section>
 
-  <div class="two-col">
-    <div class="place-text">
-      {{ content | safe }}
+      {#- The short name on a sign plate; the full name and era underneath. -#}
+      <h1 class="sign">{{ shortName or name }}</h1>
+      {% set showFullName = shortName and shortName != name %}
+      {% if showFullName or era %}
+      <p class="era-line">{% if showFullName %}{{ name }}{% if era %} · {% endif %}{% endif %}{{ era }}</p>
+      {% endif %}
+
+      {#- The time needed, straight under the name. -#}
+      <dl class="figures" aria-label="Time needed">
+        <div>
+          <dt class="k">Time there, about</dt>
+          <dd class="figure">{{ visitMinutes }}<small>min</small></dd>
+        </div>
+        {% if quickMinutes %}
+        <div>
+          <dt class="k">Quick look</dt>
+          <dd class="figure">{{ quickMinutes }}<small>min</small></dd>
+        </div>
+        {% endif %}
+      </dl>
+    </div>
+  </header>
+
+  <div class="wrap section place-body">
+    <div>
+      {% if photos.length %}
+      {{ photo(photos[0], "lead-photo") }}
+      {% if photos.length > 1 %}
+      <ul class="thumbs" aria-label="More photos">
+        {% for p in photos %}
+        {% if not loop.first %}<li>{{ photo(p) }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endif %}
     </div>
 
-    <aside aria-label="Photo and what to look for">
-      {#- The first photo sits at the top, beside the history. -#}
-      {% if photos.length %}{{ plate(photos[0], "lead-photo") }}{% endif %}
+    <div>
+      <div class="place-text">
+        {{ content | safe }}
+      </div>
 
-      {% if lookFor %}
-      <h2>Look for</h2>
-      <p>{{ lookFor }}</p>
-      {% endif %}
-    </aside>
+      <div class="place-side">
+        {% if lookFor %}
+        <h2>Look for</h2>
+        <p>{{ lookFor }}</p>
+        {% endif %}
+
+        <h2>Before you go</h2>
+        {% if practical %}<p>{{ practical }}</p>{% endif %}
+        {% if access %}<p>{{ access }}</p>{% endif %}
+        <p class="soft">
+          Hours and prices change, so check before you go.
+          {% if practicalCheckedOn %}Last checked {{ practicalCheckedOn | readableDate }}.{% endif %}
+        </p>
+
+        {% if sources.length %}
+        <h2>Sources</h2>
+        <ul>
+          {% for source in sources %}
+          <li>{% if source.url %}<a href="{{ source.url }}">{{ source.title }}</a>{% else %}{{ source.title }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
   </div>
-
-  {#- The rest of the photos, in a grid. -#}
-  {% if photos.length > 1 %}
-  <hr>
-  <h2>More photos</h2>
-  <ul class="photo-grid">
-    {% for photo in photos %}
-    {% if not loop.first %}<li>{{ plate(photo) }}</li>{% endif %}
-    {% endfor %}
-  </ul>
-  {% endif %}
-
-  {% if sources.length %}
-  <hr>
-  <h2>Sources</h2>
-  <ul>
-    {% for source in sources %}
-    <li>{% if source.url %}<a href="{{ source.url }}">{{ source.title }}</a>{% else %}{{ source.title }}{% endif %}</li>
-    {% endfor %}
-  </ul>
-  {% endif %}
 </main>

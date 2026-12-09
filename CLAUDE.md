@@ -34,25 +34,26 @@ A static website that tells City of London workers which pieces of history they 
 - Lunch slider: 15 to 90 minutes in steps of 5. Default 45.
 - Version 1 is one place per break. List fitting places nearest first. Multi-stop routes come later.
 
-## Design: "The Plate"
+## Design: "Street furniture"
 
-An engraved 18th-century print look, inspired by John Rocque's 1746 map of London. Mood: classic, sleek, embedded in history. The design boards were made in Claude; the tokens below are the source of truth.
+The look of the City's own street signs: black on white, one red, a plain sans-serif, bold numbers for minutes. Modern and confident, about the City today with its history in it. Rocque's 1746 map appears only quietly, in the header and footer. This replaced "The Plate" (an old-print look) on 2026-12-09 because that looked generic. The tokens below are the source of truth; `public/styles/site.css` has them at the top.
 
 | Token | Value |
 | --- | --- |
-| Paper (page plate) | `#E8E1CD` |
-| Surround | `#D9D1BB` |
-| Ink | `#26211B` |
-| Soft ink (secondary text) | `#4A4234` |
-| Brick accent (pins, highlights) | `#8E2F22` |
-| River wash | `#B7C5C0` |
-| Display font | IM Fell DW Pica, italic |
-| Label font | IM Fell English SC, wide letter-spacing |
-| Body font | EB Garamond |
+| White (sign plates, panels) | `#FFFFFF` |
+| Ground (the page) | `#F1F0EC` |
+| Black (text, edges, header band) | `#141414` |
+| Grey (secondary text) | `#5A5A5A` |
+| Red (numbers, pins, highlights) | `#B3121F` |
+| Line (thin dividers only, never text) | `#CFCDC6` |
+| Font | Barlow, 400 and 700 (and 400 italic) |
 
-- Page: a plate with a 6px double ink border, fine diagonal hatching in map areas, dotted leader lines in lists.
-- Map: compass rose, a scale bar in yards, numbered pins, a "References" list beside it.
-- Photos are shown as framed plates.
+- Sign plate: the site name, and each place's short name, on a white plate with a black line just inside the edge. The site sign carries the postcode district "EC2".
+- Header: a black band with Rocque's map of the City as faint pale lines. Footer: a grey strip of Rocque's map by the river, the "independent site" line and credits.
+- Lists: red numbered squares, the place's lead photo, and the walking time as a big figure on the right. Labels are small, uppercase and spaced out.
+- Map: OpenStreetMap streets turned grey and faint, red numbered squares for places, a black "YOU" square for the start point, the list on a white panel over the map.
+- Photos are shown plain, without frames.
+- Never use the City of London's crest, dragons or coat of arms, TfL's roundel or font, or the A–Z's look. The site must not look official.
 - Desktop first (the likely moment of use is around 11am at a desk), but the phone layout must be fully finished: stacked layout, big tap targets, no horizontal scroll.
 - Single light look. No dark mode in version 1.
 - Avoid: stock imagery, gradients, emoji, rounded soft-shadow cards, generic hero sections, anything that looks like a template.
@@ -62,7 +63,8 @@ An engraved 18th-century print look, inspired by John Rocque's 1746 map of Londo
 ## Map
 
 - Leaflet with OpenStreetMap data. Show the OpenStreetMap attribution.
-- Style the map to match the Plate. A Rocque 1746 layer is a later option: confirm the licence of the exact scan before using it.
+- Style the map to match the street-furniture look (see Design). Before launch, move from OpenStreetMap's own tile servers to a tile service whose terms allow a public site.
+- Rocque 1746: the scan in use is "John Rocque's map of London and Westminster, 1746 low res.jpg" on Wikimedia Commons, from the Library of Congress, marked public domain. A full "1746 / Today" map layer is still a later option.
 
 ## Out of scope for version 1
 
@@ -83,4 +85,7 @@ Add each decision here as it is made, with the date.
 - 2026-10-29 Place pages: each place file becomes `/places/<file name>/`, using `content/_includes/place.njk`. Only places with `status: published` go into the live build (`npm run build`); the local preview shows every place, with a draft notice listing what is still unchecked. The rule is the "drafts" preprocessor in `eleventy.config.js`.
 - 2026-10-29 Hosting: GitHub Pages, from the public repository https://github.com/fjbloom/past-the-office. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site (drafts left out) and publishes it to https://fjbloom.github.io/past-the-office/. Because the site sits in a sub-folder there, the workflow sets `PATH_PREFIX` and Eleventy adds it to every link; in the stylesheet, use relative paths (`../fonts/...`). Commits use the GitHub noreply email.
 - 2026-10-30 Photos: originals are kept outside the project, in `Pictures\past-the-office-originals\<place>\`, never in git (the repository is public and phone photos carry GPS location). `npm run photos` runs `scripts/prepare-photos.ps1`, which makes upright copies at most 1600 pixels on the longest side, with all hidden data removed, in `public/images/places/<place>/`. It uses Windows' own image tools, so no extra dependency.
+- 2026-12-09 Design: changed from "The Plate" to "Street furniture" (mock-up A, compared against two other directions in `content/mockups/`, local preview only). New stylesheet `public/styles/site.css`; the old `plate.css` is no longer used. Font: Barlow (SIL Open Font License, from the Fontsource package), self-hosted in `public/fonts/`.
+- 2026-12-09 Rocque crops: the scan is kept outside the project in `Pictures\past-the-office-rocque\` (not in the photo originals folder, so `npm run photos` ignores it). `scripts/prepare-rocque.ps1` cuts two grey strips from it into `public/images/rocque/`.
+- 2026-12-09 Map library: Leaflet 1.9 (`leaflet` package). Eleventy copies its files to `/vendor/leaflet/`, so the site serves it itself.
 - Domain: not bought; wait until the site is nearly ready.

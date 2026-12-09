@@ -1,0 +1,43 @@
+{#- Mock-up A's sign header and finder, shared by its map variants. -#}
+<header class="top">
+  <div class="wrap">
+    <span class="sign">Past the Office <span class="district">EC2</span></span>
+    <p>City of London history for your lunch break</p>
+  </div>
+</header>
+
+<section class="finder" aria-label="Your break">
+  <div class="wrap">
+    <div>
+      <span class="k">Lunch break</span>
+      <div class="big-minutes">{{ mock.breakMinutes }}<small>min</small></div>
+    </div>
+    <div>
+      <label class="k" for="a-break">Change length</label>
+      <input id="a-break" type="range" min="15" max="90" step="5" value="{{ mock.breakMinutes }}">
+      <label class="check"><input type="checkbox" checked> Keep {{ mock.eatMinutes }} minutes to eat</label>
+    </div>
+    <div>
+      <label class="k" for="a-start">Starting from</label>
+      <select id="a-start"><option>{{ mock.start }}</option></select>
+    </div>
+  </div>
+</section>
+
+{#- The list of places, on a white panel that sits over the map. -#}
+{%- macro resultsPanel(mock) %}
+<section class="panel">
+  <h2><em>{{ mock.fits | length }} places</em> fit in {{ mock.breakMinutes - mock.eatMinutes }} minutes</h2>
+  <ol class="results">
+    {%- for p in mock.fits %}
+    <li>
+      <span class="num">{{ loop.index }}</span>
+      <img src="/images/places/{{ p.photo }}" alt="">
+      <span><a class="name" href="/mockups/a/#place">{{ p.name }}</a><br><span class="era">{% if p.era %}{{ p.era }} · {% endif %}{{ p.visit }} min there</span></span>
+      <span class="walk"><b>{{ p.walk }}</b><span>min walk</span></span>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="far-list">Not today: {% for p in mock.tooFar %}<b>{{ p.name }}</b> needs {{ p.needs }} min{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+{%- endmacro %}

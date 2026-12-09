@@ -5,12 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}Past the Office</title>
   <meta name="description" content="City of London history for your lunch break">
-  <link rel="preload" href="/fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles/plate.css">
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
 </head>
 <body>
-  <div class="plate">
-    {{ content | safe }}
-  </div>
+  {#- The black band with the name sign. On the home page the sign is the
+      page's main heading; elsewhere it links back home. -#}
+  <header class="site-head">
+    <div class="wrap">
+      {% if page.url == "/" %}
+      <h1 class="sign">Past the Office <span class="district">EC2</span></h1>
+      {% else %}
+      <a class="sign" href="/">Past the Office <span class="district">EC2</span></a>
+      {% endif %}
+      <p>City of London history for your lunch break</p>
+    </div>
+  </header>
+
+  {{ content | safe }}
+
+  <footer class="site-foot">
+    <div class="strip" role="img" aria-label="A strip of John Rocque's 1746 engraved map of London, showing the river and the Tower"></div>
+    <div class="wrap">
+      <p><span class="name">Past the Office</span><br>An independent site. Not connected with the City of London Corporation.</p>
+      <p>Engraving: John Rocque, 1746. Library of Congress.</p>
+    </div>
+  </footer>
 </body>
 </html>

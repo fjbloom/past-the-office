@@ -1,0 +1,20 @@
+{#- A stand-in map for the design mock-ups: the sample places drawn at their
+    (unchecked) positions. Each mock-up styles it with its own CSS.
+    The real map will be Leaflet with OpenStreetMap. -#}
+{%- macro x(lon) %}{{ ((lon + 0.1005) / 0.0155 * 400) | round(1) }}{% endmacro -%}
+{%- macro y(lat) %}{{ ((51.5195 - lat) / 0.0100 * 400) | round(1) }}{% endmacro -%}
+<svg class="mock-map" viewBox="0 0 400 400" role="img" aria-label="Stand-in map: numbered places that fit, around the start point on Gresham Street">
+  <rect class="map-bg" x="0" y="0" width="400" height="400"/>
+  <path class="map-street" d="M0 {{ y(51.5156) }} H400"/>
+  <path class="map-street" d="M0 {{ y(51.5139) }} L400 {{ y(51.5128) }}"/>
+  <path class="map-street" d="M{{ x(-0.0910) }} 0 V400"/>
+  <path class="map-street" d="M{{ x(-0.0965) }} 0 L{{ x(-0.0955) }} 400"/>
+  {%- for p in mock.tooFar %}
+  <circle class="far" cx="{{ x(p.lon) }}" cy="{{ y(p.lat) }}" r="5"/>
+  {%- endfor %}
+  {%- for p in mock.fits %}
+  <g class="pin"><circle cx="{{ x(p.lon) }}" cy="{{ y(p.lat) }}" r="11"/><text x="{{ x(p.lon) }}" y="{{ y(p.lat) }}" dy="0.35em">{{ loop.index }}</text></g>
+  {%- endfor %}
+  <rect class="start" x="{{ x(mock.startLon) - 7 }}" y="{{ y(mock.startLat) - 7 }}" width="14" height="14"/>
+  <text class="start-label" x="{{ x(mock.startLon) - 12 }}" y="{{ y(mock.startLat) + 26 }}">You</text>
+</svg>

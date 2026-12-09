@@ -1,0 +1,53 @@
+---
+permalink: /mockups/a-rocque/
+---
+{#- Mock-up A over John Rocque's 1746 map of the City, faded to grey.
+    The scan: "John Rocque's map of London and Westminster, 1746 low res.jpg"
+    on Wikimedia Commons, from the Library of Congress (item 76696823),
+    marked public domain there. Loaded straight from Wikimedia for this
+    test only; if chosen, we would check its licence again and host a crop
+    ourselves. The old map does not line up with modern positions, so it is
+    used as a backdrop only, with no pins on it. -#}
+{% from "mock-a-top.njk" import resultsPanel %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up A over Rocque 1746</title>
+<style>
+{% include "mock-a-style.njk" %}
+
+  .mapped { position: relative; min-height: 46rem; border-bottom: 3px solid var(--black); overflow: hidden; background: var(--white); }
+  /* The old map, cropped to the City, turned grey and faded. */
+  .mapped::before {
+    content: ""; position: absolute; inset: 0;
+    background: url("https://upload.wikimedia.org/wikipedia/commons/6/60/John_Rocque%27s_map_of_London_and_Westminster%2C_1746_low_res.jpg") no-repeat;
+    background-size: 345% auto;
+    background-position: 57.7% 17.5%;
+    filter: grayscale(1) contrast(1.1);
+    opacity: 0.5;
+  }
+  .mapped .wrap { position: relative; padding-top: 2rem; padding-bottom: 2rem; display: block; }
+  .panel { width: min(38rem, 100%); background: var(--white); border: 3px solid var(--black); padding: 1.25rem 1.5rem 0.5rem; }
+  .credit { position: absolute; right: 0.5rem; bottom: 0.4rem; z-index: 1; background: var(--white); font-size: 0.75rem; padding: 0.1rem 0.4rem; color: var(--grey); }
+
+  @media (max-width: 760px) {
+    .mapped { min-height: 0; padding-top: 16rem; }
+    .mapped::before { bottom: auto; height: 16rem; background-size: 600% auto; }
+    .mapped .wrap { padding: 0; }
+    .panel { width: 100%; border: 0; border-top: 3px solid var(--black); padding: 1.25rem 1rem 0.5rem; }
+    .credit { top: 14.6rem; bottom: auto; }
+  }
+</style>
+</head>
+<body>
+{% set which = "A over Rocque 1746" %}{% set noPlace = true %}{% include "mock-bar.njk" %}
+{% include "mock-a-top.njk" %}
+
+<main class="mapped">
+  <div class="wrap">{{ resultsPanel(mock) }}</div>
+  <p class="credit">Map: John Rocque, 1746. Library of Congress.</p>
+</main>
+</body>
+</html>

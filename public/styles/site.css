@@ -1,0 +1,558 @@
+/* Street furniture: the look of the City's own street signs. Black on white,
+   one red, a plain sans-serif, and Rocque's 1746 map used quietly in the
+   header and footer. The colours and font come from the design tokens in
+   CLAUDE.md. Change a token here and it changes everywhere it is used. */
+
+/* ---------- Font (stored on the site, no third-party requests) ---------- */
+
+/* Barlow, SIL Open Font License, from the Fontsource package. */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/barlow-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-latin-700-normal.woff2") format("woff2");
+}
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  --white: #FFFFFF;  /* sign plates, panels */
+  --ground: #F1F0EC; /* the page behind them */
+  --black: #141414;  /* text, borders, the header band */
+  --grey: #5A5A5A;   /* secondary text */
+  --red: #B3121F;    /* numbers, pins, highlights */
+  --line: #CFCDC6;   /* thin dividing lines (decoration only, never text) */
+
+  --font: "Barlow", Arial, sans-serif;
+
+  --bar: 3px solid var(--black); /* the heavy rule used for edges */
+  --hair: 1px solid var(--line);
+  --tap: 44px;                   /* smallest comfortable tap target */
+}
+
+/* ---------- Page ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+/* Keeps the content to a comfortable width, centred, with side margins. */
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+main.wrap,
+.wrap.section {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+/* ---------- Type ---------- */
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 0.85rem;
+  max-width: 40em; /* keeps reading lines a comfortable length */
+}
+
+/* Small capitals-style labels: uppercase, spaced out, grey. */
+.k {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin: 0 0 0.35rem;
+}
+
+.soft {
+  color: var(--grey);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--red);
+}
+
+/* A clear, strong focus ring for keyboard users, on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- The sign plate ---------- */
+
+/* White plate, black letters, a black line just inside the edge,
+   like a City street name sign. */
+.sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.55rem 1.4rem 0.5rem;
+  background: var(--white);
+  color: var(--black);
+  /* A white edge, then a hard black line inside it (a sharp inset line,
+     not a soft shadow). The outline stays free for the focus ring. */
+  border: 4px solid var(--white);
+  box-shadow: inset 0 0 0 3px var(--black);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+a.sign:hover {
+  color: var(--black);
+}
+
+.sign .district {
+  color: var(--red);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Site header ---------- */
+
+/* The black band at the top, with Rocque's map of the City turned into
+   faint pale lines behind it. */
+.site-head {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 0;
+  background: var(--black);
+}
+
+.site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/rocque/rocque-city.jpg") center / cover no-repeat;
+  filter: invert(1) contrast(1.3);
+  opacity: 0.16;
+}
+
+.site-head .wrap {
+  position: relative; /* sits above the map */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.site-head p {
+  margin: 0;
+  color: #D8D8D8;
+  font-size: 1.05rem;
+}
+
+/* ---------- Site footer ---------- */
+
+/* A strip of Rocque's map by the river, then the small print. */
+.site-foot {
+  margin-top: 2rem;
+  background: var(--white);
+  border-top: var(--bar);
+}
+
+.site-foot .strip {
+  height: 9rem;
+  background: url("../images/rocque/rocque-river.jpg") center / cover no-repeat;
+  opacity: 0.55;
+}
+
+.site-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+  border-top: var(--bar);
+  font-size: 0.9rem;
+  color: var(--grey);
+}
+
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot .name {
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---------- Numbers ---------- */
+
+/* A red square with a white number, for places in lists and on the map. */
+.num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* A big figure, such as minutes, with its unit small beside it. */
+.figure {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.figure small {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 0.25rem;
+}
+
+/* ---------- Place list ---------- */
+
+/* Use as <ol class="place-list"><li><span class="num">1</span><img …>
+   <span>name and details</span><span class="end">figure</span></li></ol> */
+.place-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--bar);
+}
+
+.place-list li {
+  display: grid;
+  grid-template-columns: 2.5rem 6.5rem 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-bottom: var(--hair);
+}
+
+.place-list img,
+.place-list .no-photo {
+  display: block;
+  width: 6.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.place-list .name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.place-list .meta {
+  display: block;
+  color: var(--grey);
+  font-size: 0.95rem;
+}
+
+.place-list .end {
+  text-align: right;
+  color: var(--grey);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.place-list .end b {
+  display: block;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--black);
+  letter-spacing: 0;
+}
+
+/* ---------- Panels ---------- */
+
+/* A white panel with a heavy black edge, for things that sit on the map. */
+.panel {
+  background: var(--white);
+  border: var(--bar);
+  padding: 1.25rem 1.5rem;
+}
+
+/* ---------- Form controls ---------- */
+
+label {
+  display: block;
+}
+
+select,
+button {
+  min-height: 48px;
+  padding: 0 0.85rem;
+  font: inherit;
+  color: var(--black);
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 0;
+}
+
+select {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+input[type="range"] {
+  width: 100%;
+  min-height: var(--tap);
+  accent-color: var(--red);
+}
+
+input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+}
+
+/* ---------- Photos ---------- */
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--grey);
+}
+
+/* The lead photo on a place page: tall (portrait) photos are cropped to
+   most of a screen's height; clicking opens the whole photo. */
+.lead-photo img {
+  max-height: 75vh;
+  object-fit: cover;
+}
+
+/* Further photos, cropped square so the rows line up; clicking one opens
+   the whole photo. */
+.thumbs {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.thumbs img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* ---------- Place pages ---------- */
+
+.place-head {
+  background: var(--white);
+  border-bottom: var(--bar);
+  padding: 2rem 0 0;
+}
+
+.place-head h1 {
+  font-size: 2.3rem;
+}
+
+.place-head .draft-notice {
+  margin-bottom: 1.5rem;
+}
+
+.place-head .era-line {
+  margin: 0.9rem 0 1.5rem;
+  font-size: 1.15rem;
+  color: var(--grey);
+}
+
+/* The time needed and other figures, in a row of columns. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  margin: 0;
+  border-top: var(--bar);
+}
+
+.figures > div {
+  padding: 1rem 1.25rem 1.25rem 0;
+}
+
+.figures > div + div {
+  padding-left: 1.25rem;
+  border-left: var(--hair);
+}
+
+.figures dd {
+  margin: 0;
+}
+
+.place-body {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+}
+
+/* Headings in the place text, including "Your note", as small red labels. */
+.place-text h2,
+.place-text h3,
+.place-side h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 1.75rem 0 0.4rem;
+}
+
+.place-text > :first-child {
+  margin-top: 0;
+}
+
+/* Shown on draft places in the local preview, never on the live site. */
+.draft-notice {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 3px solid var(--red);
+}
+
+.draft-notice .k {
+  color: var(--red);
+}
+
+.draft-notice ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .wrap {
+    padding: 0 1rem;
+  }
+
+  .sign {
+    font-size: 1.35rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .site-head::before {
+    background-position: 40% center;
+  }
+
+  .site-foot .strip {
+    height: 6rem;
+  }
+
+  .place-list li {
+    grid-template-columns: 2.25rem 1fr auto;
+  }
+
+  .place-list img,
+  .place-list .no-photo {
+    display: none;
+  }
+
+  .place-head h1 {
+    font-size: 1.6rem;
+  }
+
+  .figure {
+    font-size: 2.3rem;
+  }
+
+  .place-body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

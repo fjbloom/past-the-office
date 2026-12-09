@@ -18,19 +18,20 @@ The phone version still has to be fully finished, for two reasons. Many LinkedIn
 
 Typical lunch breaks are 30 to 60 minutes, so the lunch slider runs from 15 to 90 minutes.
 
-## Design direction: The Plate
+## Design direction: Street furniture
 
-The chosen look is Direction A, "The Plate": an engraved 18th-century print inspired by John Rocque's 1746 map of London. The mood words are classic, sleek and embedded in history.
+Changed on 9 December 2026. The first direction, "The Plate" (an engraved 18th-century print look), turned out to look like many other AI-made "heritage" sites. The new look takes its cue from something real and specific to the City: its street signs.
 
-- **Page:** warm paper ground, a double-ruled frame, and fine diagonal hatching for built-up areas, as on an engraved plan.
-- **Typography:** an 18th-century-style display face (IM Fell DW Pica italic) for the name and place titles, EB Garamond for reading text, and small capitals for labels.
-- **Colour:** dark ink on paper, one brick-red accent for pins and highlights, and a muted blue-green wash for the river.
-- **Map furniture:** a compass rose, a scale bar in yards, and a numbered "References" list in the manner of old plans.
-- **Photos:** your own, shown as framed plates. No stock images.
-- **Copy:** plain and specific. Period flourishes, such as the subtitle "within the hour of dinner", are optional and used sparingly.
-- **Layout:** the map on the left and the references list and the selected place on the right, with a phone layout that stacks them.
+- **Page:** a light ground with white panels and heavy black edges. No frames, gradients or soft shadows.
+- **Typography:** one plain sans-serif (Barlow) throughout. The site name and each place's short name sit on a sign plate. Minutes are shown as big bold figures, because the time is what a visitor checks first.
+- **Colour:** black on white, one City red for numbers, pins and highlights, and grey for secondary text.
+- **Map:** a real OpenStreetMap street plan, turned grey and faint, with red numbered squares for places and the list on a white panel over it.
+- **Rocque 1746:** used quietly, as faint lines in the black header and a grey strip in the footer. It adds atmosphere and never pretends to show where things are now.
+- **Photos:** your own, shown plain and large. No stock images.
+- **Copy:** plain and specific.
+- **Layout:** the list beside the map on desktop, stacked on a phone.
 
-Direction C's "1746 / Today" toggle is kept as a later feature. Direction B's restraint is a useful check: if a detail feels like decoration, leave it out.
+The "1746 / Today" map toggle is kept as a later feature.
 
 ## Version 1 scope
 
@@ -87,7 +88,7 @@ The maps in the design boards are stand-in drawings, so version 1 needs a real m
 
 - **Base map:** a real street map built with Leaflet and OpenStreetMap data, which is free. It needs a visible attribution line, and heavy traffic might eventually need a free-tier tile provider instead.
 - **Old-map layer:** Rocque's 1746 map is in the public domain, and georeferenced scans exist. We would pick one scan, confirm its terms of use, and either blend it into the base map or offer it later as the "1746 / Today" toggle.
-- **Styling:** map colours, pins and labels follow the Plate design, so the real map still feels like an engraving.
+- **Styling:** map colours, pins and labels follow the street-furniture design: grey streets, red numbered squares.
 - **Start points:** a fixed list: three spots along Gresham Street and nearby tube stations.
 - **Walking times:** the places and start points are fixed, so times between them are worked out once and stored. The prototype uses straight-line distance plus 25% for the real route, at about 4.8 km/h (80 metres a minute). A routing service can replace that estimate once, with no running cost.
 - **Fitting rule:** a place fits if the walk there, the time at the place and the walk back are within the break (minus 15 minutes if the visitor keeps time to eat).
