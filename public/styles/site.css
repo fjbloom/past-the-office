@@ -289,6 +289,12 @@ a.sign:hover {
   border-bottom: var(--hair);
 }
 
+/* The line shown when there is nothing to list. */
+.place-list li.empty {
+  display: block;
+  color: var(--grey);
+}
+
 .place-list img,
 .place-list .no-photo {
   display: block;

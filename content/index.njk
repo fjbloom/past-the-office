@@ -19,7 +19,7 @@ layout: base.njk
         <span class="end">{% if place.data.status != "published" %}draft{% endif %}</span>
       </li>
       {% else %}
-      <li>No places yet.</li>
+      <li class="empty">No places yet.</li>
       {% endfor %}
     </ol>
   </section>
