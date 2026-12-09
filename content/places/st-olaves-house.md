@@ -2,14 +2,14 @@
 name: St Olave's House and tower
 shortName: St Olave's
 status: draft
-lat: 51.5148
+lat: 51.5148               # Ironmonger Lane, near Old Jewry: approximate
 lon: -0.0918
 coordinatesChecked: false
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:
 lookFor: "The church tower standing on its own among the offices, now with an office door."
-practical: "Seen from the gate and courtyard: check whether the courtyard is open to the public."
+practical: "On Ironmonger Lane, near Old Jewry. Seen from the gate and courtyard: check whether the courtyard is open to the public."
 practicalCheckedOn:
 access: ""
 photos:
@@ -19,8 +19,8 @@ sources: []
 factsChecked: false
 ---
 
-<!-- DRAFT: unsure. Check what this is before writing any history. -->
-<!-- It may be the surviving tower of St Olave Old Jewry, a Wren church whose body was pulled down in the 19th century. Not confirmed. -->
+<!-- DRAFT: check every fact before publishing. -->
+The tower is thought to be all that is left of St Olave Old Jewry, one of the churches Christopher Wren rebuilt after the Great Fire of 1666 (check). The rest of the church was pulled down in the late 19th century (check the year), and the tower is now part of an office building. Check what happened to the churchyard, and whether anything from the church survives elsewhere.
 
 ## Your note
 

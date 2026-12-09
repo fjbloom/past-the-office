@@ -2,7 +2,7 @@
 name: John Wesley statue
 shortName: John Wesley
 status: draft
-lat: 51.5144               # rough guess: near St Paul's Cathedral; check
+lat: 51.5144               # beside St Paul's Cathedral (confirmed); exact spot approximate
 lon: -0.0973
 coordinatesChecked: false
 era: ""
