@@ -696,6 +696,45 @@ input[type="checkbox"] {
   margin-top: 2.5rem;
 }
 
+/* ---------- Page not found ---------- */
+
+.not-found {
+  min-height: 50vh;
+}
+
+.not-found h1.sign {
+  font-size: 2.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.not-found-lead {
+  font-size: 1.2rem;
+}
+
+.not-found-links {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 28rem;
+  border-top: var(--bar);
+}
+
+.not-found-links a {
+  display: flex;
+  align-items: center;
+  min-height: 3.5rem;
+  border-bottom: var(--hair);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.not-found-links a::after {
+  content: "→";
+  margin-left: auto;
+  color: var(--red);
+}
+
 /* The map runs straight into the footer, with no gap. */
 .mapped ~ .site-foot {
   margin-top: 0;

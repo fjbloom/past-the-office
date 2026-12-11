@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} · {% endif %}Past the Office</title>
   <meta name="description" content="City of London history for your lunch break">
+  {#- The tab icon: a small sign plate. The SVG is sharp at any size; the
+      PNGs are for browsers and phones that do not use SVG icons
+      (made by scripts/make-icons.ps1). -#}
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/barlow-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   {%- if leaflet %}

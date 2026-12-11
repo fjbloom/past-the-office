@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The browser tab icon: a small sign plate, like the site name in the
+       header (white, with a black line just inside the edge), with a red "P".
+       scripts/make-icons.ps1 draws the same shapes as PNG copies. -->
+  <rect width="32" height="32" fill="#FFFFFF"/>
+  <rect x="2.25" y="2.25" width="27.5" height="27.5" fill="none" stroke="#141414" stroke-width="2.5"/>
+  <path fill="#B3121F" d="M10 8h7.2c3.9 0 6.3 2.1 6.3 5.6s-2.4 5.7-6.3 5.7H14.3V24H10V8Zm4.3 3.5v4.4h2.7c1.4 0 2.2-.8 2.2-2.2s-.8-2.2-2.2-2.2h-2.7Z"/>
+</svg>
