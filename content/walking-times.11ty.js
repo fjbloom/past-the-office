@@ -6,7 +6,6 @@
 // place updates the times automatically. Drafts are left out of the live
 // build like everything else (see the "drafts" rule in eleventy.config.js).
 
-import { readFileSync } from "node:fs";
 import { walkingTable } from "../public/scripts/walking.js";
 
 export const data = {
@@ -16,12 +15,12 @@ export const data = {
   eleventyImport: { collections: ["places"] },
 };
 
-export function render({ collections }) {
-  const { startPoints } = JSON.parse(readFileSync("content/start-points.json", "utf8"));
+// startPoints comes from content/start-points.json (see eleventy.config.js).
+export function render({ collections, startPoints }) {
   const places = collections.places.map((place) => ({
     slug: place.page.fileSlug,
     lat: place.data.lat,
     lon: place.data.lon,
   }));
-  return JSON.stringify(walkingTable(startPoints, places), null, 2);
+  return JSON.stringify(walkingTable(startPoints.startPoints, places), null, 2);
 }

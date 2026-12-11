@@ -1,6 +1,7 @@
 // Eleventy settings. Eleventy reads the files in content/ and writes
 // finished web pages into _site/, which is what gets published.
 
+import { readFileSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 
 // "build" for the live site (npm run build), "serve" for the local preview (npm start).
@@ -11,6 +12,12 @@ export default function (eleventyConfig) {
   // This plugin adds that folder to the start of every link in the pages.
   // Locally, and later on your own domain, the folder is just "/".
   eleventyConfig.addPlugin(HtmlBasePlugin);
+
+  // The start points, available to every page as "startPoints".
+  eleventyConfig.addGlobalData("startPoints", () =>
+    JSON.parse(readFileSync("content/start-points.json", "utf8"))
+  );
+  eleventyConfig.addWatchTarget("content/start-points.json");
 
   // Files starting with _ in the places folder (the template) are not places.
   eleventyConfig.ignores.add("content/places/_*.md");

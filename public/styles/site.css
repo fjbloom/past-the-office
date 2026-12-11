@@ -516,9 +516,181 @@ input[type="checkbox"] {
   padding-left: 1.25rem;
 }
 
+/* ---------- Home page: the finder ---------- */
+
+/* The white band of controls under the header. The break length is the
+   big number, because it is what the visitor sets first. */
+.finder {
+  background: var(--white);
+  border-bottom: var(--bar);
+  padding: 1.5rem 0;
+}
+
+.finder .wrap {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+}
+
+.big-minutes {
+  display: block;
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  min-width: 2ch; /* stops the controls shifting as 5 becomes 90 */
+}
+
+.big-minutes small {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 0.3rem;
+}
+
+/* ---------- Home page: map with the list over it ---------- */
+
+/* The map is one screen tall and stays in view ("sticky") while the list,
+   on a white panel over its left side, scrolls past it. The negative
+   margin pulls the list back up so it sits on top of the map. */
+.mapped {
+  position: relative;
+}
+
+#map {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 0;
+  background: #ECEBE7;
+}
+
+.mapped > .wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  min-height: 100vh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  pointer-events: none; /* lets the map be dragged around the panel */
+}
+
+.results-panel {
+  pointer-events: auto;
+  width: min(38rem, 100%);
+  padding-bottom: 0.5rem;
+}
+
+.results-panel h2 em {
+  font-style: normal;
+  color: var(--red);
+}
+
+/* The map runs straight into the footer, with no gap. */
+.mapped ~ .site-foot {
+  margin-top: 0;
+}
+
+.not-today {
+  margin: 1.25rem 0 0.75rem;
+  color: var(--grey);
+  font-size: 0.95rem;
+}
+
+.not-today b {
+  color: var(--black);
+}
+
+/* OpenStreetMap streets turned grey and faint, so the red squares and
+   black text stand out. */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.85) brightness(1.08);
+  opacity: 0.75;
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+.leaflet-control-attribution {
+  font-size: 0.75rem;
+}
+
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  color: var(--black);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0;
+  border: var(--bar);
+  box-shadow: none;
+}
+
+.leaflet-popup-content {
+  margin: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.leaflet-popup-content a {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* The squares on the map. */
+.sq {
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: var(--white);
+  font: 700 15px/1 var(--font);
+  border: 2px solid var(--white);
+}
+
+.sq.you {
+  background: var(--black);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.sq.far {
+  background: var(--white);
+  border-color: var(--grey);
+}
+
 /* ---------- Phone ---------- */
 
 @media (max-width: 760px) {
+  .finder .wrap {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .big-minutes {
+    font-size: 4rem;
+  }
+
+  /* Map on top, a fixed height, then the list below it. */
+  #map {
+    position: relative;
+    height: 20rem;
+  }
+
+  .mapped > .wrap {
+    margin-top: 0;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .results-panel {
+    width: 100%;
+    border: 0;
+    border-top: var(--bar);
+    padding: 1.25rem 1rem 0.5rem;
+  }
+
   body {
     font-size: 1.0625rem;
   }

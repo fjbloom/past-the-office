@@ -1,26 +1,84 @@
 ---
 layout: base.njk
+leaflet: true
 ---
-<main class="wrap">
-  {#- A plain list of places for now. The map, start point and lunch slider
-      replace this in week 2. -#}
-  <section aria-labelledby="places-heading">
-    <h2 id="places-heading">The places</h2>
-    <ol class="place-list">
-      {% for place in collections.places %}
-      {% set lead = place.data.photos[0] %}
-      <li>
-        <span class="num">{{ loop.index }}</span>
-        {% if lead %}<img src="/images/places/{{ place.page.fileSlug }}/{{ lead.file }}" alt="">{% else %}<span class="no-photo"></span>{% endif %}
-        <span>
-          <a class="name" href="{{ place.url }}">{{ place.data.name }}</a>
-          {% if place.data.era %}<span class="meta">{{ place.data.era }}</span>{% endif %}
-        </span>
-        <span class="end">{% if place.data.status != "published" %}draft{% endif %}</span>
-      </li>
-      {% else %}
-      <li class="empty">No places yet.</li>
-      {% endfor %}
-    </ol>
-  </section>
+{#- The home page: choose a break and a start point, see the places that fit.
+    The page arrives with the controls and the place details; the script
+    (public/scripts/home.js) then fills in the list and the map, and updates
+    them whenever a control changes. -#}
+{%- set breakDefault = 45 -%}
+
+<section class="finder" aria-label="Your break">
+  <div class="wrap">
+    <div class="finder-length">
+      <span class="k" id="break-label">Lunch break</span>
+      <output class="big-minutes" id="break-shown" for="break" aria-labelledby="break-label">{{ breakDefault }}<small>min</small></output>
+    </div>
+
+    <div>
+      <label class="k" for="break">Change length</label>
+      <input id="break" type="range" min="15" max="90" step="5" value="{{ breakDefault }}">
+      <label class="check"><input id="keep-eat" type="checkbox" checked> Keep 15 minutes to eat</label>
+    </div>
+
+    <div>
+      <label class="k" for="start">Starting from</label>
+      <select id="start">
+        {%- for group, points in startPoints.startPoints | groupby("group") %}
+        <optgroup label="{{ group }}">
+          {%- for point in points %}
+          <option value="{{ point.id }}"{% if point.default %} selected{% endif %}>{{ point.name }}</option>
+          {%- endfor %}
+        </optgroup>
+        {%- endfor %}
+      </select>
+    </div>
+  </div>
+</section>
+
+<main class="mapped">
+  <div id="map" role="region" aria-label="Map of the places"></div>
+  <div class="wrap">
+    <section class="panel results-panel" aria-labelledby="results-heading">
+      <h2 id="results-heading" aria-live="polite">The places</h2>
+      <ol class="place-list" id="results"></ol>
+      <p class="not-today" id="not-today" hidden></p>
+
+      <noscript>
+        <p>Walking times need JavaScript turned on. Here are all the places:</p>
+        <ul>
+          {%- for place in collections.places %}
+          <li><a href="{{ place.url }}">{{ place.data.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </noscript>
+    </section>
+  </div>
 </main>
+
+{#- What the script needs to know about each place, and where the stored
+    walking times are. The htmlBaseUrl filter adds the site's sub-folder on
+    GitHub Pages to each address. -#}
+<script type="application/json" id="home-data">
+{
+  "timesUrl": {{ "/walking-times.json" | htmlBaseUrl | dump | safe }},
+  "startPoints": {{ startPoints.startPoints | dump | safe }},
+  "places": [
+    {%- for place in collections.places %}
+    {%- set lead = place.data.photos[0] %}
+    {
+      "slug": {{ place.page.fileSlug | dump | safe }},
+      "name": {{ place.data.name | dump | safe }},
+      "era": {{ (place.data.era or "") | dump | safe }},
+      "visitMinutes": {{ place.data.visitMinutes | dump | safe }},
+      "lat": {{ place.data.lat }},
+      "lon": {{ place.data.lon }},
+      "url": {{ place.url | htmlBaseUrl | dump | safe }},
+      "photo": {% if lead %}{{ ("/images/places/" + place.page.fileSlug + "/" + lead.file) | htmlBaseUrl | dump | safe }}{% else %}null{% endif %}
+    }{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}
+</script>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="/scripts/home.js"></script>
