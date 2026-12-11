@@ -49,7 +49,7 @@ The look of the City's own street signs: black on white, one red, a plain sans-s
 | Font | Barlow, 400 and 700 (and 400 italic) |
 
 - Sign plate: the site name, and each place's short name, on a white plate with a black line just inside the edge. The site sign carries the postcode district "EC2".
-- Header: a black band with Rocque's map of the City as faint pale lines. Footer: a grey strip of Rocque's map by the river, the "independent site" line and credits.
+- Header: a black band with Rocque's map of the City as faint pale lines. Footer: a matching black band with Rocque's map by the river as faint pale lines, the "independent site" line and credits. The page starts and ends with the black band, so the light street map never runs into a second light map.
 - Lists: red numbered squares, the place's lead photo, and the walking time as a big figure on the right. Labels are small, uppercase and spaced out.
 - Map: OpenStreetMap streets turned grey and faint, red numbered squares for places, a black "YOU" square for the start point, the list on a white panel over the map.
 - Photos are shown plain, without frames.
@@ -92,4 +92,5 @@ Add each decision here as it is made, with the date.
 - 2026-12-11 Home page: built from mock-up A. `content/index.njk` holds the controls and writes the place details into the page; `public/scripts/home.js` draws the list and the Leaflet map and redraws them when a control changes. On desktop the map is one screen tall and stays in view while the list scrolls over it; on a phone the map sits above the list. "Not today" shows the three nearest misses only. The start points reach templates as `startPoints` (added in `eleventy.config.js`). Without JavaScript the page shows a plain list of all places. Addresses inside the page's data use the `htmlBaseUrl` filter so they work in the GitHub Pages sub-folder.
 - 2026-12-11 Tidy-up: the design mock-ups (`content/mockups/` and their `mock-*.njk` parts) and the old `plate.css` were deleted now that the real home page replaces them. They remain in git history (before commit "Remove the design mock-ups and plate.css").
 - 2026-12-11 Coordinates: 16 places moved to their OpenStreetMap positions (each file names the feature). To check a place by eye, open `/fix-pins/` in the local preview (never on the live site), drag the square to the spot to stand, copy the two lines into the place file and set `coordinatesChecked: true`.
+- 2026-12-11 Footer: changed from a grey Rocque strip on white to a black band matching the header. The grey strip sat straight under the grey street map on the home page and the two blurred together.
 - Domain: not bought; wait until the site is nearly ready.

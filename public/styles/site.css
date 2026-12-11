@@ -202,29 +202,37 @@ a.sign:hover {
 
 /* ---------- Site footer ---------- */
 
-/* A strip of Rocque's map by the river, then the small print. */
+/* A black band like the header, so the page starts and ends the same way
+   and the light street map never runs into a second light map. Rocque's
+   river by the Tower sits behind it as faint pale lines; on black, the
+   joins between the old map's sheets disappear. */
 .site-foot {
-  margin-top: 2rem;
-  background: var(--white);
-  border-top: var(--bar);
+  position: relative;
+  overflow: hidden;
+  margin-top: 3rem;
+  background: var(--black);
 }
 
-.site-foot .strip {
-  height: 9rem;
+.site-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: url("../images/rocque/rocque-river.jpg") center / cover no-repeat;
-  opacity: 0.55;
+  filter: invert(1) contrast(1.3);
+  opacity: 0.16;
 }
 
 .site-foot .wrap {
+  position: relative; /* sits above the map */
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 0.75rem 2rem;
-  padding-top: 1.25rem;
+  padding-top: 4rem; /* room for the engraving to show above the words */
   padding-bottom: 2rem;
-  border-top: var(--bar);
   font-size: 0.9rem;
-  color: var(--grey);
+  color: #C4C4C4;
 }
 
 .site-foot p {
@@ -233,9 +241,13 @@ a.sign:hover {
 
 .site-foot .name {
   font-weight: 700;
-  color: var(--black);
+  color: var(--white);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.site-foot a {
+  color: var(--white);
 }
 
 /* ---------- Numbers ---------- */
@@ -708,8 +720,8 @@ input[type="checkbox"] {
     background-position: 40% center;
   }
 
-  .site-foot .strip {
-    height: 6rem;
+  .site-foot .wrap {
+    padding-top: 3rem;
   }
 
   .place-list li {

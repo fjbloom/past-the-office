@@ -26,7 +26,7 @@ Changed on 9 December 2026. The first direction, "The Plate" (an engraved 18th-c
 - **Typography:** one plain sans-serif (Barlow) throughout. The site name and each place's short name sit on a sign plate. Minutes are shown as big bold figures, because the time is what a visitor checks first.
 - **Colour:** black on white, one City red for numbers, pins and highlights, and grey for secondary text.
 - **Map:** a real OpenStreetMap street plan, turned grey and faint, with red numbered squares for places and the list on a white panel over it.
-- **Rocque 1746:** used quietly, as faint lines in the black header and a grey strip in the footer. It adds atmosphere and never pretends to show where things are now.
+- **Rocque 1746:** used quietly, as faint lines in the black header and the matching black footer. It adds atmosphere and never pretends to show where things are now.
 - **Photos:** your own, shown plain and large. No stock images.
 - **Copy:** plain and specific.
 - **Layout:** the list beside the map on desktop, stacked on a phone.
