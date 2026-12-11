@@ -25,8 +25,6 @@ export default function (eleventyConfig) {
   // The style sample page is for checking the design locally only.
   if (isLiveBuild) {
     eleventyConfig.ignores.add("content/style-sample.njk");
-    // Design mock-ups (December 2026): for comparing looks locally, never published.
-    eleventyConfig.ignores.add("content/mockups/**");
   }
 
   // Drafts: a place appears on the live site only if its status is "published".
