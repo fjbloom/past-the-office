@@ -22,9 +22,10 @@ export default function (eleventyConfig) {
   // Files starting with _ in the places folder (the template) are not places.
   eleventyConfig.ignores.add("content/places/_*.md");
 
-  // The style sample page is for checking the design locally only.
+  // The style sample and the "fix the pins" tool are for the local preview only.
   if (isLiveBuild) {
     eleventyConfig.ignores.add("content/style-sample.njk");
+    eleventyConfig.ignores.add("content/fix-pins.njk");
   }
 
   // Drafts: a place appears on the live site only if its status is "published".

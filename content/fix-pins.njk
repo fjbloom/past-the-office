@@ -1,0 +1,143 @@
+---
+layout: base.njk
+leaflet: true
+title: Fix the pins
+permalink: /fix-pins/
+---
+{#- A tool for the local preview only (never on the live site; see
+    eleventy.config.js). Every place is a pin you can drag to the exact spot
+    to stand. The page then shows the lat and lon lines to paste into that
+    place's file. It cannot change the files itself: the site has no server,
+    so copying the lines is the safe, simple way. -#}
+
+<style>
+  /* Styles for this tool only, kept here so the live stylesheet stays clean. */
+  .fix-layout { display: grid; grid-template-columns: 20rem 1fr; gap: 1.5rem; align-items: start; }
+  .fix-list { list-style: none; margin: 0; padding: 0; max-height: 75vh; overflow-y: auto; border-top: var(--bar); }
+  .fix-list li { border-bottom: var(--hair); }
+  .fix-list li.selected { background: var(--white); box-shadow: inset 4px 0 0 var(--red); }
+  .fix-pick { display: flex; justify-content: space-between; gap: 0.5rem; width: 100%; min-height: var(--tap); border: 0; background: none; text-align: left; text-transform: none; letter-spacing: 0; font-weight: 400; padding: 0.4rem 0.75rem; }
+  .fix-pick:hover { background: var(--white); color: var(--black); }
+  .fix-name { font-weight: 700; }
+  .fix-state { color: var(--grey); font-size: 0.85rem; white-space: nowrap; }
+  .fix-state.done { color: var(--black); font-weight: 700; }
+  .fix-result { padding: 0 0.75rem 0.75rem; }
+  .fix-file { font-size: 0.85rem; color: var(--grey); margin: 0 0 0.4rem; }
+  .fix-lines { margin: 0 0 0.5rem; padding: 0.5rem 0.75rem; background: var(--white); border: var(--hair); font-size: 0.95rem; }
+  #fix-map { height: 75vh; border: var(--bar); }
+  .fix-sq { width: 22px; height: 22px; }
+  .fix-sq.done { background: var(--black); }
+  .fix-sq.moved { background: var(--white); border: 4px solid var(--red); }
+  .fix-label { font: 700 13px/1.2 var(--font); border-radius: 0; border: 1px solid var(--black); box-shadow: none; padding: 2px 5px; }
+  .fix-label::before { display: none; }
+  @media (max-width: 760px) {
+    .fix-layout { grid-template-columns: 1fr; }
+    .fix-list { max-height: 40vh; }
+    #fix-map { height: 60vh; }
+  }
+</style>
+
+<main class="wrap section fix-pins">
+  <div class="draft-notice" role="note">
+    <p class="k">Local preview only</p>
+    <p>Pick a place, zoom right in and drag its square to the spot to stand: the entrance, or where you would stop to look. Then copy the two lines into the place's file, replacing its <code>lat:</code> and <code>lon:</code> lines, and set <code>coordinatesChecked: true</code>. Save, and the map updates.</p>
+  </div>
+
+  <div class="fix-layout">
+    <ol class="fix-list" id="fix-list">
+      {%- for place in collections.places %}
+      <li data-slug="{{ place.page.fileSlug }}">
+        <button type="button" class="fix-pick">
+          <span class="fix-name">{{ place.data.shortName or place.data.name }}</span>
+          <span class="fix-state {% if place.data.coordinatesChecked %}done{% endif %}">{% if place.data.coordinatesChecked %}Checked{% else %}Not checked{% endif %}</span>
+        </button>
+        <div class="fix-result" hidden>
+          <p class="fix-file">content/places/{{ place.page.fileSlug }}.md · moved <b class="fix-moved"></b></p>
+          <pre class="fix-lines"></pre>
+          <button type="button" class="fix-copy">Copy lines</button>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    <div id="fix-map" role="region" aria-label="Map with a draggable pin for each place"></div>
+  </div>
+</main>
+
+<script type="application/json" id="fix-data">
+[
+  {%- for place in collections.places %}
+  { "slug": {{ place.page.fileSlug | dump | safe }}, "name": {{ (place.data.shortName or place.data.name) | dump | safe }}, "lat": {{ place.data.lat }}, "lon": {{ place.data.lon }}, "checked": {{ "true" if place.data.coordinatesChecked else "false" }} }{% if not loop.last %},{% endif %}
+  {%- endfor %}
+]
+</script>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script>
+  const places = JSON.parse(document.getElementById("fix-data").textContent);
+
+  const map = L.map("fix-map", { maxZoom: 20 });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 20,
+    maxNativeZoom: 19, // the tiles stop at 19; beyond that they are enlarged
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  // Distance in metres, for "moved 12 m". Same formula as walking.js.
+  function metres(a, b) {
+    const r = (d) => (d * Math.PI) / 180;
+    const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 +
+      Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
+    return Math.round(2 * 6371000 * Math.asin(Math.sqrt(h)));
+  }
+
+  const icon = (kind) => L.divIcon({
+    className: "",
+    html: `<div class="sq fix-sq ${kind}"></div>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11], // the middle of the square is the exact spot
+  });
+
+  const markers = {};
+  for (const place of places) {
+    const item = document.querySelector(`[data-slug="${place.slug}"]`);
+    const start = L.latLng(place.lat, place.lon);
+    const marker = L.marker(start, {
+      draggable: true,
+      icon: icon(place.checked ? "done" : ""),
+      title: place.name,
+      autoPan: true,
+    }).addTo(map);
+    marker.bindTooltip(place.name, { permanent: true, direction: "right", offset: [12, 0], className: "fix-label" });
+    markers[place.slug] = marker;
+
+    // While dragging and after: show the new lines for the file.
+    const show = () => {
+      const here = marker.getLatLng();
+      item.querySelector(".fix-result").hidden = false;
+      item.querySelector(".fix-moved").textContent = `${metres(start, here)} m`;
+      item.querySelector(".fix-lines").textContent =
+        `lat: ${here.lat.toFixed(5)}\nlon: ${here.lng.toFixed(5)}`;
+      marker.setIcon(icon("moved"));
+      select(place.slug, false);
+    };
+    marker.on("drag", show);
+    marker.on("dragend", show);
+    marker.on("click", () => select(place.slug, false));
+
+    item.querySelector(".fix-pick").addEventListener("click", () => select(place.slug, true));
+    item.querySelector(".fix-copy").addEventListener("click", async (event) => {
+      await navigator.clipboard.writeText(item.querySelector(".fix-lines").textContent);
+      event.target.textContent = "Copied";
+      setTimeout(() => (event.target.textContent = "Copy lines"), 1500);
+    });
+  }
+
+  // Highlight a place in the list, and (from the list) zoom the map to it.
+  function select(slug, zoomTo) {
+    document.querySelectorAll(".fix-list li").forEach((li) =>
+      li.classList.toggle("selected", li.dataset.slug === slug));
+    if (zoomTo) map.setView(markers[slug].getLatLng(), 19);
+    else document.querySelector(`[data-slug="${slug}"]`).scrollIntoView({ block: "nearest" });
+  }
+
+  map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lon])), { padding: [30, 30] });
+</script>
