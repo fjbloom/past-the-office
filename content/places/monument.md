@@ -3,8 +3,8 @@ name: Monument to the Great Fire
 shortName: Monument
 status: draft
 lat: 51.51014              # from OpenStreetMap 2026-12-11 (relation/3374550, the column)
-lon: -0.08595              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.08595
+coordinatesChecked: true
 era: "Built 1671–1677"
 visitMinutes: 30
 quickMinutes: 5

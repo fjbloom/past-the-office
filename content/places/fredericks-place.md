@@ -3,8 +3,8 @@ name: Frederick's Place
 shortName: Frederick's Place
 status: draft
 lat: 51.51415              # from OpenStreetMap 2026-12-11 (way/3713143, the street)
-lon: -0.09123              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09123
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

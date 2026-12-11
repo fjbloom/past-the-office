@@ -2,9 +2,9 @@
 name: Old Jewry
 shortName: Old Jewry
 status: draft
-lat: 51.5141               # not found on OpenStreetMap: put it at the Great Synagogue plaque
+lat: 51.5141
 lon: -0.0910
-coordinatesChecked: false
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

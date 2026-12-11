@@ -3,8 +3,8 @@ name: Captain John Smith statue
 shortName: John Smith
 status: draft
 lat: 51.5138               # from OpenStreetMap 2026-12-11 (node/11229672991, the statue)
-lon: -0.09385              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09385
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

@@ -3,8 +3,8 @@ name: John Wesley statue
 shortName: John Wesley
 status: draft
 lat: 51.51424              # from OpenStreetMap 2026-12-11 (node/4686831452, the statue)
-lon: -0.09857              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09857
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

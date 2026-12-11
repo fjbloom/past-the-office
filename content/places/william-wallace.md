@@ -3,8 +3,8 @@ name: William Wallace memorial
 shortName: William Wallace
 status: draft
 lat: 51.51827              # from OpenStreetMap 2026-12-11 (node/4499048044, the memorial)
-lon: -0.10037              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.10037
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

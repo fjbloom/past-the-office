@@ -2,9 +2,9 @@
 name: Admiral Arthur Phillip memorial
 shortName: Arthur Phillip
 status: draft
-lat: 51.5131               # not found on OpenStreetMap: check where the memorial stands now
-lon: -0.0945
-coordinatesChecked: false
+lat: 51.51327
+lon: -0.09597
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

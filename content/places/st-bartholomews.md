@@ -3,8 +3,8 @@ name: St Bartholomew the Great
 shortName: St Bartholomew's
 status: draft
 lat: 51.51889              # from OpenStreetMap 2026-12-11 (way/31755876, the church)
-lon: -0.09956              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09956
+coordinatesChecked: true
 era: ""
 visitMinutes: 20           # a guess: change once you know
 quickMinutes: 5

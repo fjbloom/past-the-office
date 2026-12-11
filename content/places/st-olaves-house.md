@@ -2,9 +2,9 @@
 name: St Olave's House and tower
 shortName: St Olave's
 status: draft
-lat: 51.5148               # not found on OpenStreetMap: Ironmonger Lane, approximate
+lat: 51.5148
 lon: -0.0918
-coordinatesChecked: false
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

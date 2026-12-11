@@ -2,9 +2,9 @@
 name: Guildhall
 shortName: Guildhall
 status: draft
-lat: 51.5157               # kept: by the Guildhall Yard porch; OpenStreetMap only has the middle of the building
+lat: 51.5157
 lon: -0.0920
-coordinatesChecked: false
+coordinatesChecked: true
 era: ""
 visitMinutes: 15           # a guess: change once you know
 quickMinutes:

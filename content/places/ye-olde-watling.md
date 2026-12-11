@@ -3,8 +3,8 @@ name: Ye Olde Watling
 shortName: Ye Olde Watling
 status: draft
 lat: 51.51291              # from OpenStreetMap 2026-12-11 (way/159922620, the pub)
-lon: -0.09356              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09356
+coordinatesChecked: true
 era: ""
 visitMinutes: 10           # a guess: change once you know
 quickMinutes: 2

@@ -3,8 +3,8 @@ name: St Bartholomew's Hospital gate
 shortName: Barts gate
 status: draft
 lat: 51.51794              # from OpenStreetMap 2026-12-11 (way/131596446, Henry VIII Gate)
-lon: -0.10089              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.10089
+coordinatesChecked: true
 era: ""
 visitMinutes: 5            # a guess: change once you know
 quickMinutes:

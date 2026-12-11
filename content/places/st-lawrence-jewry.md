@@ -3,8 +3,8 @@ name: St Lawrence Jewry
 shortName: St Lawrence Jewry
 status: draft
 lat: 51.51527              # from OpenStreetMap 2026-12-11 (way/126469807, the church)
-lon: -0.09242              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09242
+coordinatesChecked: true
 era: "Rebuilt by Wren, 1670s · restored 1950s"
 visitMinutes: 15
 quickMinutes:

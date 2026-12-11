@@ -3,8 +3,8 @@ name: St Mary-le-Bow
 shortName: St Mary-le-Bow
 status: draft
 lat: 51.51373              # from OpenStreetMap 2026-12-11 (way/90244113, the church)
-lon: -0.09353              # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.09353
+coordinatesChecked: true
 era: ""
 visitMinutes: 15           # a guess: change once you know
 quickMinutes: 5

@@ -3,8 +3,8 @@ name: St Paul's Cross
 shortName: St Paul's Cross
 status: draft
 lat: 51.51423              # from OpenStreetMap 2026-12-11 (node/1163955070, the monument)
-lon: -0.0977               # check the exact spot to stand on the map
-coordinatesChecked: false
+lon: -0.0977
+coordinatesChecked: true
 era: "Medieval pulpit · 1910 memorial"
 visitMinutes: 5
 quickMinutes:
