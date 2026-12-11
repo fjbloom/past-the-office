@@ -3,6 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import * as walking from "./public/scripts/walking.js";
 
 // "build" for the live site (npm run build), "serve" for the local preview (npm start).
 const isLiveBuild = process.env.ELEVENTY_RUN_MODE === "build";
@@ -18,6 +19,10 @@ export default function (eleventyConfig) {
     JSON.parse(readFileSync("content/start-points.json", "utf8"))
   );
   eleventyConfig.addWatchTarget("content/start-points.json");
+
+  // The walking rules (speed, route allowance, eating time), so pages such
+  // as About can quote the same numbers the calculation uses.
+  eleventyConfig.addGlobalData("walking", { ...walking });
 
   // Files starting with _ in the places folder (the template) are not places.
   eleventyConfig.ignores.add("content/places/_*.md");

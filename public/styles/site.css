@@ -200,6 +200,31 @@ a.sign:hover {
   font-size: 1.05rem;
 }
 
+/* The "About" link, at the far right of the band. */
+.site-nav {
+  margin-left: auto;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  color: var(--white);
+}
+
 /* ---------- Site footer ---------- */
 
 /* A black band like the header, so the page starts and ends the same way
@@ -599,6 +624,78 @@ input[type="checkbox"] {
   color: var(--red);
 }
 
+.how-times {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- About page ---------- */
+
+.about h1.sign {
+  font-size: 2.3rem;
+  margin-bottom: 1.75rem;
+}
+
+.about-lead {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  max-width: 34em;
+}
+
+.about section {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: var(--bar);
+}
+
+/* Section headings as small red labels, like on place pages. */
+.about h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 1rem;
+}
+
+/* The three walking rules, each led by its number. */
+.about-rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 1.25rem;
+  background: var(--white);
+  border: var(--hair);
+}
+
+.about-rules > div {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.about-rules > div + div {
+  border-left: var(--hair);
+}
+
+.about-rules dt {
+  margin-bottom: 0.6rem;
+}
+
+.about-rules dd {
+  margin: 0;
+}
+
+.about-credits {
+  margin: 0;
+  padding-left: 1.25rem;
+  max-width: 40em;
+}
+
+.about-credits li + li {
+  margin-top: 0.4rem;
+}
+
+.about .draft-notice {
+  margin-top: 2.5rem;
+}
+
 /* The map runs straight into the footer, with no gap. */
 .mapped ~ .site-foot {
   margin-top: 0;
@@ -744,5 +841,23 @@ input[type="checkbox"] {
   .place-body {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .about h1.sign {
+    font-size: 1.6rem;
+  }
+
+  .about-lead {
+    font-size: 1.15rem;
+  }
+
+  /* The walking rules stack, one above the other. */
+  .about-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .about-rules > div + div {
+    border-left: 0;
+    border-top: var(--hair);
   }
 }

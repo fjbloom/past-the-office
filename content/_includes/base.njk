@@ -23,6 +23,9 @@
       <a class="sign" href="/">Past the Office <span class="district">EC2</span></a>
       {% endif %}
       <p>City of London history for your lunch break</p>
+      <nav class="site-nav" aria-label="Site">
+        <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
+      </nav>
     </div>
   </header>
 
@@ -33,7 +36,7 @@
   <footer class="site-foot">
     <div class="wrap">
       <p><span class="name">Past the Office</span><br>An independent site. Not connected with the City of London Corporation.</p>
-      <p>Engraving: John Rocque, 1746. Library of Congress.</p>
+      <p><a href="/about/">About, and how times are worked out</a><br>Engraving: John Rocque, 1746. Library of Congress.</p>
     </div>
   </footer>
 </body>

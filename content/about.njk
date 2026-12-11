@@ -1,0 +1,71 @@
+---
+layout: base.njk
+title: About
+permalink: /about/
+# Who made the site: one or two sentences in your own words. While this is
+# empty, the live site leaves the section out and the local preview shows a
+# reminder in its place.
+madeBy: ""
+---
+{#- The About page. The walking numbers come from public/scripts/walking.js
+    (through the "walking" data in eleventy.config.js), so this page always
+    matches the real calculation. -#}
+{%- set routePercent = ((walking.ROUTE_FACTOR - 1) * 100) | round -%}
+{%- set kmPerHour = (walking.WALK_METRES_PER_MINUTE * 60 / 1000) -%}
+
+<main class="wrap section about">
+  <h1 class="sign">About</h1>
+
+  <p class="about-lead">Past the Office shows which pieces of City of London history you can reach in a lunch break. Pick where you start and how long you have, and it lists the places that fit, nearest first.</p>
+
+  <section aria-labelledby="times">
+    <h2 id="times">How the times are worked out</h2>
+    <dl class="about-rules">
+      <div>
+        <dt class="figure">+{{ routePercent }}<small>%</small></dt>
+        <dd>Each walk is the straight-line distance from your start point to the place, plus a quarter, because streets are not straight.</dd>
+      </div>
+      <div>
+        <dt class="figure">{{ walking.WALK_METRES_PER_MINUTE }}<small>m a minute</small></dt>
+        <dd>Walking speed, about {{ kmPerHour }} km/h. Each walk is rounded to the nearest minute, and is never less than 1.</dd>
+      </div>
+      <div>
+        <dt class="figure">{{ walking.EATING_MINUTES }}<small>min</small></dt>
+        <dd>Taken off your break first if you tick "Keep {{ walking.EATING_MINUTES }} minutes to eat".</dd>
+      </div>
+    </dl>
+    <p>A place fits if the walk there, the time at the place and the walk back add up to no more than your break. The times are estimates, not routes: a busy crossing can add a minute.</p>
+  </section>
+
+  <section aria-labelledby="facts">
+    <h2 id="facts">Facts and photos</h2>
+    <p>Each place page lists the sources its history comes from. Opening hours and prices change, so each place says when they were last checked.</p>
+    <p>All the photos were taken for this site. There are no stock images.</p>
+  </section>
+
+  {% if madeBy %}
+  <section aria-labelledby="who">
+    <h2 id="who">Who made this</h2>
+    <p>{{ madeBy }}</p>
+  </section>
+  {% elif eleventy.env.runMode != "build" %}
+  <div class="draft-notice" role="note">
+    <p class="k">Local preview only</p>
+    <p>"Who made this" is left out until you write it: fill in <code>madeBy</code> at the top of <code>content/about.njk</code>.</p>
+  </div>
+  {% endif %}
+
+  <section aria-labelledby="credits">
+    <h2 id="credits">Credits</h2>
+    <ul class="about-credits">
+      <li>Street map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, shown with <a href="https://leafletjs.com">Leaflet</a>.</li>
+      <li>The engraving in the header and footer is from John Rocque's map of London and Westminster, 1746, held by the <a href="https://www.loc.gov/item/76696823/">Library of Congress</a>. It is in the public domain.</li>
+      <li>The typeface is <a href="https://github.com/jpt/barlow">Barlow</a>, under the SIL Open Font License.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="independent">
+    <h2 id="independent">Independent</h2>
+    <p>This is an independent site, not connected with the City of London Corporation or any of the places listed. There are no adverts, no accounts and no tracking.</p>
+  </section>
+</main>
