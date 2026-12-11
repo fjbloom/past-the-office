@@ -2,7 +2,7 @@
 name: Guildhall
 shortName: Guildhall
 status: draft
-lat: 51.5157
+lat: 51.5157               # kept: by the Guildhall Yard porch; OpenStreetMap only has the middle of the building
 lon: -0.0920
 coordinatesChecked: false
 era: ""

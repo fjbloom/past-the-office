@@ -2,7 +2,7 @@
 name: St Alphage church ruins
 shortName: St Alphage
 status: draft
-lat: 51.5179
+lat: 51.5179               # not found on OpenStreetMap: ruins by London Wall, approximate
 lon: -0.0918
 coordinatesChecked: false
 era: ""

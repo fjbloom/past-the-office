@@ -2,8 +2,8 @@
 name: Jamaica Wine House
 shortName: Jamaica Wine House
 status: draft
-lat: 51.5130
-lon: -0.0864
+lat: 51.51297              # from OpenStreetMap 2026-12-11 (node/1497452168, the pub)
+lon: -0.08565              # check the exact spot to stand on the map
 coordinatesChecked: false
 era: "Coffee house, c. 1652"
 visitMinutes: 20

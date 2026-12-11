@@ -2,8 +2,8 @@
 name: Smithfield Market
 shortName: Smithfield
 status: draft
-lat: 51.5196
-lon: -0.1010
+lat: 51.51936              # from OpenStreetMap 2026-12-11 (way/145477213, the market)
+lon: -0.10127              # check the exact spot to stand on the map
 coordinatesChecked: false
 era: ""
 visitMinutes: 10           # a guess: change once you know

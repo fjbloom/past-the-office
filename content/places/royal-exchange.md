@@ -2,7 +2,7 @@
 name: Royal Exchange
 shortName: Royal Exchange
 status: draft
-lat: 51.5136
+lat: 51.5136               # kept: near the west front and arch; OpenStreetMap only has the middle of the building
 lon: -0.0884
 coordinatesChecked: false
 era: "Founded 1565 · current building 1844"

@@ -2,8 +2,8 @@
 name: St Vedast alias Foster
 shortName: St Vedast
 status: draft
-lat: 51.5147
-lon: -0.0960
+lat: 51.5149               # from OpenStreetMap 2026-12-11 (way/356857428, the church)
+lon: -0.09613              # check the exact spot to stand on the map
 coordinatesChecked: false
 era: "Rebuilt 1697"
 visitMinutes: 15           # a guess: change once you know

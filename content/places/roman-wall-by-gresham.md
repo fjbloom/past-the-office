@@ -2,8 +2,8 @@
 name: Roman wall, Noble Street Garden
 shortName: Noble Street wall
 status: draft
-lat: 51.5165
-lon: -0.0965
+lat: 51.51666              # from OpenStreetMap 2026-12-11 (way/1307133920, the wall remains)
+lon: -0.09594              # check the exact spot to stand on the map
 coordinatesChecked: false
 era: ""
 visitMinutes: 10           # a guess: change once you know
