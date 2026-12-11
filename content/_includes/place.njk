@@ -82,10 +82,7 @@ layout: base.njk
         <h2>Before you go</h2>
         {% if practical %}<p>{{ practical }}</p>{% endif %}
         {% if access %}<p>{{ access }}</p>{% endif %}
-        <p class="soft">
-          Hours and prices change, so check before you go.
-          {% if practicalCheckedOn %}Last checked {{ practicalCheckedOn | readableDate }}.{% endif %}
-        </p>
+        {% if practicalCheckedOn %}<p class="soft">Last checked {{ practicalCheckedOn | readableDate }}.</p>{% endif %}
 
         {% if sources.length %}
         <h2>Sources</h2>

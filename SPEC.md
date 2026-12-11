@@ -113,7 +113,7 @@ Accuracy and permissions matter more once the site is shared publicly on LinkedI
 - **Facts:** every place lists where its facts came from, such as the official site, a heritage listing or a published history. Claude's drafts are a starting point, and you check each claim against a source before publishing.
 - **Photos:** only your own. Avoid close-ups of identifiable people, and check each venue's photography rules before you shoot.
 - **Map and old maps:** show the OpenStreetMap attribution, and confirm the terms of any Rocque scan before using it.
-- **Opening hours and prices:** these change, so each place says to check before going, and shows the date it was last checked.
+- **Opening hours and prices:** these change, so each place shows the date they were last checked.
 - **Accessibility:** full keyboard use, readable contrast, a text description for every photo, and access notes such as the Monument's 311 steps.
 - **Credit:** a short About line saying who made it. How you describe using AI to build it is your decision.
 

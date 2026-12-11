@@ -9,7 +9,7 @@ era: "Founded 1565 · current building 1844"
 visitMinutes: 15
 quickMinutes:
 lookFor: "The gilded grasshopper weathervane on the tower, Gresham's family emblem. Then walk through the arch into the courtyard."
-practical: "Free to walk in. Shops and restaurants keep their own hours, so check before you go."
+practical: "Free to walk in. Shops and restaurants keep their own hours."
 practicalCheckedOn:
 access: ""
 photos: []
